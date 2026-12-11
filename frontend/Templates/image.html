@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicFlow AI - Smart Detection</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f1f5f9;color:#17243a}
+header{background:#10213d;color:white;padding:20px 7%;display:flex;justify-content:space-between}
+.logo{font-size:25px;font-weight:bold;color:#42d6b5}
+.hero{text-align:center;padding:35px 15px}
+.hero p{color:#718096;margin-top:10px}
+.container{max-width:850px;margin:auto;padding:15px}
+.upload,.result{background:white;border-radius:15px;padding:25px;margin-bottom:20px}
+.upload{text-align:center;border:2px dashed #16ae91}
+.upload input{display:none}
+label,button{background:#13a98e;color:white;padding:13px 22px;border-radius:8px;display:inline-block;border:0;cursor:pointer;margin:12px 5px}
+#preview{max-width:100%;max-height:300px;display:none;margin:15px auto;border-radius:10px}
+button:disabled{opacity:.5}
+.result{display:none}
+.result h2{color:#119d83;margin-bottom:20px}
+.item{background:#f5f8fb;padding:17px;border-radius:10px;margin:12px 0;line-height:1.7}
+.item h3{font-size:15px;margin-bottom:8px;color:#263a55}
+.item p{font-size:14px;color:#536176}
+.tag{display:inline-block;padding:6px 12px;border-radius:20px;background:#dcf8ec;color:#087c56}
+textarea{width:100%;padding:13px;border:1px solid #ccd5e1;border-radius:8px;margin-top:10px;line-height:1.6}
+footer{text-align:center;padding:25px;color:#8592a5}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">CivicFlow AI</div>
+<div>AI Photo Detection</div>
+</header>
+
+<section class="hero">
+<h1>Smart Civic Issue Detection</h1>
+<p>Upload an image to generate a detailed civic issue report.</p>
+</section>
+
+<div class="container">
+
+<div class="upload">
+<h2>📸 Upload Your Image</h2>
+<p style="margin:12px;color:#77869b">Select a civic problem photograph.</p>
+<input type="file" id="photo" accept="image/*">
+<label for="photo">Choose Image</label>
+<br>
+<img id="preview" alt="Uploaded image">
+<br>
+<button id="analyze" disabled>Generate Detailed Report</button>
+<button type="submit" class="create-button">
+                <a href="thanks.html">
+                skip
+                </a>
+            </button>
+</div>
+
+<div class="result" id="result">
+<h2>🤖 CivicFlow AI Analysis Report</h2>
+
+<div class="item">
+<h3>🔍 Detected Issue</h3>
+<p id="issue"></p>
+</div>
+
+<div class="item">
+<h3>📝 Detailed Description</h3>
+<p id="description"></p>
+</div>
+
+<div class="item">
+<h3>⚠️ Severity Level</h3>
+<span class="tag" id="severity"></span>
+</div>
+
+<div class="item">
+<h3>👥 Public Impact</h3>
+<p id="impact"></p>
+</div>
+
+<div class="item">
+<h3>🏢 Responsible Department</h3>
+<p id="department"></p>
+</div>
+
+<div class="item">
+<h3>🛠️ Recommended Action</h3>
+<p id="action"></p>
+</div>
+
+<div class="item">
+<h3>📄 Complaint Description</h3>
+<textarea id="complaint" rows="6"></textarea>
+</div>
+
+<button onclick="downloadReport()">Download Full Report</button>
+<button type="submit" class="create-button">
+                <a href="thanks.html">
+                submit→
+                </a>
+            </button>
+</div>
+</div>
+
+<footer>© 2026 CivicFlow AI | Smart Governance Platform</footer>
+
+<script>
+const photo=document.getElementById("photo");
+const preview=document.getElementById("preview");
+const analyze=document.getElementById("analyze");
+let selectedFile=null;
+
+photo.addEventListener("change",()=>{
+const file=photo.files[0];
+if(!file)return;
+
+if(!file.type.startsWith("image/")){
+alert("Please upload a valid image.");
+return;
+}
+
+selectedFile=file;
+preview.src=URL.createObjectURL(file);
+preview.style.display="block";
+analyze.disabled=false;
+document.getElementById("result").style.display="none";
+});
+
+function getReport(filename){
+const name=filename.toLowerCase();
+
+if(/road|pothole|street|crack/.test(name)){
+return {
+issue:"Road Damage / Pothole",
+description:"The uploaded photograph is being classified as a possible road infrastructure issue. The reported problem may involve surface deterioration, pothole formation or cracks in the road. A physical inspection is required to confirm the exact dimensions, depth and condition of the damaged area.",
+severity:"High - Needs Inspection",
+impact:"Damaged road surfaces may cause difficulty for two-wheelers, cars, pedestrians and other road users. The issue could increase accident risk, especially during rainy weather or at night.",
+department:"Roads & Infrastructure Department",
+action:"Arrange a site inspection, assess the damaged road surface and schedule suitable repair work. Consider temporary safety measures if necessary.",
+complaint:"A road damage issue has been reported at the specified location. The road surface may contain potholes or cracks that could affect safe movement of vehicles and pedestrians. Kindly arrange an inspection and take appropriate repair measures."
+};
+}
+
+if(/garbage|waste|trash|dump/.test(name)){
+return {
+issue:"Garbage Accumulation",
+description:"The photograph is being classified as a possible public sanitation issue involving accumulated waste or improper garbage disposal. The type and quantity of waste should be verified through a site inspection.",
+severity:"Medium - Needs Inspection",
+impact:"Accumulated garbage may create unpleasant surroundings, attract pests and affect the cleanliness of nearby public areas.",
+department:"Sanitation Department",
+action:"Arrange garbage collection, clean the affected area and ensure regular waste disposal. Investigate repeated dumping if necessary.",
+complaint:"Garbage accumulation has been reported in a public area. The waste may affect local cleanliness and public hygiene. Kindly arrange cleaning and proper waste collection at the reported location."
+};
+}
+
+if(/water|leak|pipe|flood/.test(name)){
+return {
+issue:"Possible Water Leakage",
+description:"The uploaded image is being classified as a possible water supply or drainage issue. It may involve water leakage, damaged pipes or water accumulation. The actual source and extent require technical inspection.",
+severity:"High - Needs Inspection",
+impact:"Uncontrolled water leakage may waste drinking water, damage nearby surfaces and create slippery conditions for pedestrians and vehicles.",
+department:"Water Supply Department",
+action:"Arrange a technical inspection, identify the leakage source and repair the affected pipeline or infrastructure.",
+complaint:"A possible water leakage problem has been reported. Water may be escaping from damaged infrastructure and affecting the surrounding area. Kindly inspect the location and arrange necessary repairs."
+};
+}
+
+if(/light|lamp|electric/.test(name)){
+return {
+issue:"Streetlight Infrastructure Issue",
+description:"The image is being classified as a possible public lighting issue. It may involve a damaged streetlight, non-functional lamp or electrical infrastructure problem. An electrical inspection is needed to confirm the issue.",
+severity:"Medium - Needs Inspection",
+impact:"Insufficient street lighting may reduce nighttime visibility and make roads less safe for pedestrians and motorists.",
+department:"Electricity Department",
+action:"Inspect the streetlight and electrical connections. Repair or replace damaged components using qualified personnel.",
+complaint:"A streetlight infrastructure issue has been reported in this area. Inadequate public lighting may affect nighttime visibility. Kindly inspect the streetlight and arrange necessary maintenance."
+};
+}
+
+return {
+issue:"Unclassified Civic Infrastructure Issue",
+description:"An image has been uploaded for civic issue reporting. The current demo cannot identify the actual objects or damage from image pixels. Please manually review the photograph and enter the correct problem category before submitting the complaint.",
+severity:"Requires Manual Review",
+impact:"The impact on citizens cannot be determined without verifying the actual problem and its location.",
+department:"Municipal General Department",
+action:"Review the photograph, identify the issue, verify the reported location and forward it to the appropriate department.",
+complaint:"A civic infrastructure issue has been reported. The attached photograph requires manual review to identify the exact problem. Kindly inspect the reported location and forward the complaint to the relevant department."
+};
+}
+
+analyze.addEventListener("click",()=>{
+if(!selectedFile)return;
+
+const r=getReport(selectedFile.name);
+
+document.getElementById("issue").textContent=r.issue;
+document.getElementById("description").textContent=r.description;
+document.getElementById("severity").textContent=r.severity;
+document.getElementById("impact").textContent=r.impact;
+document.getElementById("department").textContent=r.department;
+document.getElementById("action").textContent=r.action;
+document.getElementById("complaint").value=r.complaint;
+
+const result=document.getElementById("result");
+result.style.display="block";
+result.scrollIntoView({behavior:"smooth"});
+});
+
+function downloadReport(){
+const fields=[
+["Issue", "issue"],
+["Detailed Description","description"],
+["Severity","severity"],
+["Public Impact","impact"],
+["Department","department"],
+["Recommended Action","action"],
+["Complaint","complaint"]
+];
+
+let report="CIVICFLOW AI - CIVIC ISSUE REPORT\n\n";
+fields.forEach(([label,id])=>{
+report+=label+":\n"+document.getElementById(id).textContent+
+(document.getElementById(id).value||"")+"\n\n";
+});
+report+="NOTE: This is a filename-based demo report, not verified AI image analysis.";
+
+const blob=new Blob([report],{type:"text/plain"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="CivicFlow-AI-Report.txt";
+a.click();
+URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>

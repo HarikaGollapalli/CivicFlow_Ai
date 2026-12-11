@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CivicFlow AI | Create Account</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e8f4ff, #f3f7ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 950px;
+    max-width: 100%;
+    display: flex;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(15,60,110,0.15);
+}
+
+.left-panel {
+    width: 43%;
+    padding: 50px 40px;
+    background: linear-gradient(145deg,#073b73,#087ec5);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #68d5ff;
+}
+
+.city-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.left-panel h2 {
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.left-panel p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e1efff;
+}
+
+.features {
+    margin-top: 30px;
+}
+
+.features div {
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.right-panel {
+    width: 57%;
+    padding: 40px 45px;
+}
+
+.right-panel h1 {
+    font-size: 29px;
+    color: #123b68;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #8492a6;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    color: #263b53;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    height: 45px;
+    padding: 0 13px;
+    border: 1px solid #dce4ef;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: #fafcff;
+}
+
+input:focus {
+    border-color: #087ec5;
+    box-shadow: 0 0 0 3px rgba(8,126,197,0.1);
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+}
+
+.row .form-group {
+    width: 50%;
+}
+
+.create-button {
+    width: 100%;
+    height: 49px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg,#087ec5,#07549c);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.create-button:hover {
+    opacity: 0.9;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+    color: #77869a;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #087ec5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.message {
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+    color: #d33;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #a0aaba;
+}
+
+@media(max-width:700px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .left-panel, .right-panel {
+        width: 100%;
+    }
+
+    .left-panel {
+        padding: 30px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .right-panel {
+        padding: 30px 25px;
+    }
+}
+
+@media(max-width:420px) {
+    .row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .row .form-group {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left-panel">
+
+        <div class="logo">
+            CivicFlow <span>AI</span>
+        </div>
+
+        <div class="city-icon">🏙️</div>
+
+        <h2>Join Our Smart City Community</h2>
+
+        <p>
+            Create your account and become a part
+            of a smarter, cleaner and safer city.
+            Report civic issues and help improve
+            your community using Artificial Intelligence.
+        </p>
+
+        <div class="features">
+            <div>✓ AI-Powered Issue Detection</div>
+            <div>✓ Easy Civic Complaint Reporting</div>
+            <div>✓ Real-Time Issue Tracking</div>
+        </div>
+
+    </div>
+
+    <div class="right-panel">
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Register to get started with CivicFlow AI
+        </p>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="name"
+                placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="email"
+                placeholder="Enter your email address" required>
+            </div>
+
+            <div class="row">
+
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="mobile"
+                    placeholder="10-digit number"
+                    pattern="[0-9]{10}"
+                    maxlength="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" id="city"
+                    placeholder="Enter your city" required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Create Password</label>
+                <input type="password" id="password"
+                placeholder="Minimum 8 characters"
+                minlength="8" required>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                placeholder="Re-enter your password"
+                minlength="8" required>
+            </div>
+             
+            <button type="submit" class="create-button">
+               Create My Account →
+            </button>
+
+            <p class="message" id="message"></p>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="login.html">Login Here</a>
+        </div>
+
+        <div class="footer">
+            © 2026 CivicFlow AI | Smart Citizen Platform
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("registerForm").addEventListener(
+"submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const mobile = document.getElementById("mobile").value.trim();
+    const city = document.getElementById("city").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+    const message = document.getElementById("message");
+
+    message.style.color = "#d33";
+
+    if (!name || !email || !mobile || !city ||
+        !password || !confirmPassword) {
+
+        message.innerText = "Please fill all the fields.";
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        message.innerText =
+        "Enter a valid 10-digit mobile number.";
+        return;
+    }
+
+    if (password.length < 8) {
+        message.innerText =
+        "Password must have at least 8 characters.";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        message.innerText =
+        "Passwords do not match!";
+        return;
+    }
+
+    let users = JSON.parse(
+        localStorage.getItem("civicUsers") || "[]"
+    );
+
+    const existingUser = users.find(
+        user => user.email === email
+    );
+
+    if (existingUser) {
+        message.innerText =
+        "Account already exists! Please login.";
+        return;
+    }
+
+    const newUser = {
+        name: name,
+        email: email,
+        mobile: mobile,
+        city: city,
+        password: password
+    };
+
+    users.push(newUser);
+
+    localStorage.setItem(
+        "civicUsers",
+        JSON.stringify(users)
+    );
+
+    message.style.color = "#087ec5";
+
+    message.innerText =
+    "Account created successfully! Redirecting to login...";
+
+    document.getElementById("registerForm").reset();
+
+    setTimeout(function() {
+        window.location.href = "login.html";
+    }, 1500);
+
+});
+
+</script>
+
+</body>
+</html>

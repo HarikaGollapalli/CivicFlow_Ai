@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CivicFlow AI | Submit Complaint</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    min-height: 100vh;
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 280px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #111b3b, #102b63);
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 65px;
+}
+
+.logo span {
+    color: #20c5bd;
+}
+
+.menu-title {
+    font-size: 12px;
+    color: #8293b7;
+    margin: 25px 15px 15px;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #c5d0e7;
+    padding: 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #091632;
+    color: #24c9c1;
+}
+
+/* MAIN CONTENT */
+.main {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    padding: 35px 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    color: #1c2d49;
+    font-size: 29px;
+}
+
+.heading p {
+    color: #66758b;
+    margin-top: 7px;
+}
+
+.admin {
+    background: #e9eef6;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: #33445e;
+}
+
+/* FORM CARD */
+.form-card {
+    max-width: 660px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.form-card h2 {
+    font-size: 20px;
+    color: #27384b;
+    margin-bottom: 10px;
+}
+
+.form-card .subtitle {
+    color: #66758b;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #303e50;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d9e0e9;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: #ffffff;
+    color: #344054;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #19b8bc;
+    box-shadow: 0 0 5px rgba(25,184,188,0.2);
+}
+
+.form-group textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.submit-btn {
+    background: #20aeb5;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 9px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #138b94;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main {
+        margin-left: 200px;
+        width: calc(100% - 200px);
+        padding: 20px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+@media(max-width: 500px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+
+    .logo {
+        font-size: 12px;
+        margin-bottom: 35px;
+    }
+
+    .sidebar a {
+        font-size: 11px;
+        padding: 12px 5px;
+    }
+
+    .menu-title {
+        font-size: 9px;
+        margin: 15px 3px;
+    }
+
+    .main {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+        padding: 15px;
+    }
+
+    .heading h1 {
+        font-size: 22px;
+    }
+
+    .admin {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="logo">
+        <span>C</span>ivicFlow <span>AI</span>
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <div class="topbar">
+
+        <div class="heading">
+            <h1>Submit Complaint</h1>
+            <p>Smart governance. Better communities.</p>
+        </div>
+
+    </div>
+
+    <!-- COMPLAINT FORM -->
+    <div class="form-card">
+
+        <h2>Submit a Civic Complaint</h2>
+
+        <p class="subtitle">
+            Report an issue in your community.
+        </p>
+
+        <form id="complaintForm">
+
+            <div class="form-group">
+                <label>Citizen Name</label>
+                <input type="text"
+                       id="citizenName"
+                       placeholder="Enter your name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Complaint Title</label>
+                <input type="text"
+                       id="complaintTitle"
+                       placeholder="Example: Road damage"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Department</label>
+
+                <select id="department" required>
+                    <option value="" disabled selected>
+                        Select Department
+                    </option>
+                    <option value="Roads & Infrastructure">
+                        Roads & Infrastructure
+                    </option>
+                    <option value="Water Supply">
+                        Water Supply
+                    </option>
+                    <option value="Electricity">
+                        Electricity
+                    </option>
+                    <option value="Sanitation">
+                        Sanitation
+                    </option>
+                    <option value="Public Health">
+                        Public Health
+                    </option>
+                    <option value="Other">
+                        Other
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text"
+                       id="location"
+                       placeholder="Enter area or location"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="description"
+                          placeholder="Describe your issue"
+                          required></textarea>
+            </div>
+
+            <!-- Corrected Submit Button -->
+            <button type="submit" class="submit-btn">
+                Submit Complaint
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+// Complaint submission
+document.getElementById("complaintForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    // Get complaint details
+    const complaint = {
+        name: document.getElementById("citizenName").value.trim(),
+        title: document.getElementById("complaintTitle").value.trim(),
+        department: document.getElementById("department").value,
+        location: document.getElementById("location").value.trim(),
+        description: document.getElementById("description").value.trim()
+    };
+
+    // Check all fields
+    if (
+        !complaint.name ||
+        !complaint.title ||
+        !complaint.department ||
+        !complaint.location ||
+        !complaint.description
+    ) {
+        alert("Please fill in all the details before submitting.");
+        return;
+    }
+
+    // Save complaint in browser
+    let complaints = JSON.parse(
+        localStorage.getItem("complaints") || "[]"
+    );
+
+    complaints.push(complaint);
+
+    localStorage.setItem(
+        "complaints",
+        JSON.stringify(complaints)
+    );
+
+    // Go to Image Detection Page
+    window.location.href = "image.html";
+
+});
+
+// Theme change
+function changeTheme() {
+    document.body.style.background =
+        document.body.style.background === "rgb(30, 41, 59)"
+        ? "#f4f7fb"
+        : "#1e293b";
+}
+
+</script>
+
+</body>
+</html>
